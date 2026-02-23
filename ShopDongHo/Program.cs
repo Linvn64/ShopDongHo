@@ -1,7 +1,24 @@
+using Microsoft.EntityFrameworkCore;
+using ShopDongHo.Data;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+
+builder.Services.AddDbContext<ShopDongHoDbContext>(options =>
+{
+    options.UseSqlServer(builder.Configuration.GetConnectionString("GAShop"));
+});
+
+
+builder.Services.AddDistributedMemoryCache(); 
+builder.Services.AddSession(options =>
+{
+    options.IdleTimeout = TimeSpan.FromMinutes(10); 
+    options.Cookie.HttpOnly = true; 
+    options.Cookie.IsEssential = true; 
+});
 
 var app = builder.Build();
 
@@ -13,6 +30,7 @@ if (!app.Environment.IsDevelopment())
     app.UseHsts();
 }
 
+app.UseSession(); 
 app.UseHttpsRedirection();
 app.UseRouting();
 

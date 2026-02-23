@@ -1,0 +1,24 @@
+﻿
+@{
+    ViewData["Title"] = "PageNotFound";
+}
+
+
+    <div class="container-fluid page-header py-5">
+        <h1 class="text-center text-white display-6 wow fadeInUp" data-wow-delay="0.1s">Shop Page</h1>
+        <ol class="breadcrumb justify-content-center mb-0 wow fadeInUp" data-wow-delay="0.3s">
+            <li class="breadcrumb-item"><a href="/">Home</a></li>
+            <li class="breadcrumb-item"><a href="#">Pages</a></li>
+            <li class="breadcrumb-item active text-white">404</li>
+        </ol>
+    </div>
+
+<div class="container text-center" style="margin-top:100px;">
+    <h1 class="display-1 text-danger">404</h1>
+
+    <h3>Oops! Page not found.</h3>
+    <p class="pb-4 danger">@TempData["Message"]</p>
+    <p>The page you are looking for does not exist.</p>
+
+    <a href="/" class="btn btn-primary mt-3">Back to Home</a>
+</div>
